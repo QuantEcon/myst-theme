@@ -37,7 +37,7 @@ merged_features:
     tag: qe-v1
   - id: 2
     name: breadcrumb-truncate
-    description: Long breadcrumb titles truncate on narrow screens instead of running under the subject label beside the trail; the list item and the link or span around each title take min-w-0 (#8)
+    description: Long breadcrumb titles truncate on narrow screens instead of running under the subject label beside the trail; the list item and the link or span around each title take min-w-0 (QuantEcon/myst-theme#8)
     local_pr: 10
     merge_sha: cba83500
     tag: qe-v2

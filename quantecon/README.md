@@ -28,7 +28,7 @@ mystmd downloads and unpacks the zip, as it does for the stock `book-theme`. The
 
 The zips are built by upstream's own [`theme-assets.yml`](../.github/workflows/theme-assets.yml): **publishing a GitHub release** builds `book-theme.zip` and `article-theme.zip` from the tagged commit and attaches them to the release.
 
-`qe-v1` was built from a build-only `release/v1.4` branch: upstream's `myst-to-react@1.4.1` release commit plus the fork's commits, because themes built from upstream `main` then needed a newer mystmd than the books ran. That branch is retired. From `qe-v2` on, releases are cut on `main`; its themes were checked under QuantEcon/mystmd `qe-v16` (book-dp1) and `qe-v17` (book-econometric-theory.myst) on 18 Dec 2026. The `qe-v1` tag and release stay, so books still pinned to it keep building.
+`qe-v1` was built from a build-only `release/v1.4` branch: upstream's `myst-to-react@1.4.1` release commit plus the fork's commits, because themes built from upstream `main` then needed a newer mystmd than the books ran. From `qe-v2` on, releases are cut on `main`. Themes built from `main` were checked on 18 Dec 2026 under QuantEcon/mystmd `qe-v17`, with book-econometric-theory.myst on `main` before #10, and under `qe-v16`, with book-dp1 on `main` plus #10. `release/v1.4` is retired: it stays on origin until no book pins `qe-v1`, then is deleted. The `qe-v1` tag and release stay, so books still pinned to it keep building.
 
 `quantecon-theme.mystmd` does not use this fork; it installs `@myst-theme/*` from npm and carries its own patches.
 
@@ -88,7 +88,7 @@ Do the metadata first, so the tagged tree is self-consistent:
    git push origin qe-v<N+1>
    gh release create qe-v<N+1> --repo QuantEcon/myst-theme --verify-tag --prerelease --title qe-v<N+1> --notes "<summary>"
    ```
-4. **Check the zip, then move the books.** Once the run has attached `book-theme.zip`, build a book with the new URL and compare it with its current build. If it passes, mark the release latest (`gh release edit qe-v<N+1> --repo QuantEcon/myst-theme --prerelease=false --latest`) and open the books' `site.template` PRs. If it fails, delete the release and the tag rather than replacing the zip under the same URL.
+4. **Check the zip, then move the books.** Once the run has attached `book-theme.zip`, build a book with the new URL and compare it with its current build. If it passes, mark the release latest (`gh release edit qe-v<N+1> --repo QuantEcon/myst-theme --prerelease=false --latest`) and open the books' `site.template` PRs. If it fails, delete the release and the tag, fix the problem on `main`, and cut `qe-v<N+1>` again from the new squash commit; no book pins it before this step passes. Check it again in a fresh copy of the book, because mystmd reuses a template it has already downloaded into `_build/templates`.
 
 ## Opening an upstream PR
 
