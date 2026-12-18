@@ -20,8 +20,11 @@ export function Breadcrumbs({ items }: { items: BreadcrumbItem[] }) {
           ) : (
             <span className="truncate max-w-[12rem]">{item.title}</span>
           );
+          // `min-w-0` on the item and on the link or span around the title lets them shrink
+          // below the title's width, so on a narrow screen the title truncates instead of
+          // spilling over whatever sits beside the breadcrumbs.
           return (
-            <li key={index} className="flex items-center gap-1">
+            <li key={index} className="flex items-center gap-1 min-w-0">
               {!isFirst && (
                 <ChevronRightIcon aria-hidden className="flex-none w-3 h-3 opacity-60" />
               )}
@@ -29,14 +32,14 @@ export function Breadcrumbs({ items }: { items: BreadcrumbItem[] }) {
                 <Link
                   prefetch="intent"
                   to={item.path}
-                  className="myst-breadcrumbs-link flex items-center gap-1 no-underline text-inherit hover:text-myst-active"
+                  className="myst-breadcrumbs-link flex items-center gap-1 min-w-0 no-underline text-inherit hover:text-myst-active"
                 >
                   {label}
                 </Link>
               ) : (
                 <span
                   aria-current={isLast ? 'page' : undefined}
-                  className={classNames('flex items-center', { 'text-myst-text': isLast })}
+                  className={classNames('flex items-center min-w-0', { 'text-myst-text': isLast })}
                 >
                   {label}
                 </span>
