@@ -55,8 +55,38 @@ upstream_candidates:
     notes: |
       Requested in QuantEcon/mystmd#149 for A Primer in Econometric Theory,
       whose 144 facts are {prf:property} with template "Fact %s".
-      `proof.tsx` is identical on upstream main and on 1c3581db, so the
-      squash commit cherry-picks cleanly onto both `upstream/<topic>` and
-      `release/v1.4`. It reads only `template`: the `label` numbering field
-      exists only in the QuantEcon/mystmd fork. Carries a changeset
-      (`myst-to-react: patch`) for upstream.
+      `proof.tsx` is unchanged upstream since myst-to-react@1.4.1, and the
+      squash commit replays cleanly onto upstream main at ee6252a8 (checked
+      18 Dec 2026). It was also cherry-picked onto the build-only
+      `release/v1.4` branch for `qe-v1`; that branch is retired. It reads
+      only `template`: the `label` numbering field exists only in the
+      QuantEcon/mystmd fork. Carries a changeset (`myst-to-react: patch`)
+      for upstream.
+
+  - id: breadcrumb-truncate
+    title: Long breadcrumb titles truncate on narrow screens
+    type: bug-fix
+    description: |
+      Each breadcrumb title is meant to truncate (`truncate max-w-[12rem]`),
+      but the list item and the link or span around it are flex items with
+      the default `min-width: auto`, so they keep the title's full width. On
+      a phone, a long item such as "Part I — Background" runs under the
+      subject label beside the trail. Both now take `min-w-0`.
+    status: pending
+    commits:
+      - sha: cba83500
+        local_pr: 10
+        title: "Breadcrumbs: let long titles truncate on narrow screens"
+    depends_on: []
+    upstream:
+      issue: null
+      pr: null
+      branch: null
+      merged_sha: null
+    notes: |
+      Reported in this fork as #8, found when comparing
+      book-econometric-theory.myst on themes built from upstream main.
+      Before this commit, `Breadcrumbs.tsx` on `main` was upstream's
+      unchanged, and the commit replays cleanly onto upstream main at
+      ee6252a8 (checked 18 Dec 2026). Adds `Breadcrumbs.spec.ts` and a
+      changeset (`@myst-theme/site: patch`) for upstream.

@@ -20,18 +20,13 @@
 #   git describe --tags --match 'myst-to-react@*' \
 #     "$(git merge-base origin/main upstream/main)"
 #
-# `release_branch` exists only while the books' themes are built from a
-# build-only branch rather than from `main` (README.md, "Why release/v1.4
-# exists"). `qe-vN` tags are cut on that branch while it is set; remove the
-# block when the branch is retired.
+# `qe-v1` was cut on a build-only `release/v1.4` branch (upstream's
+# myst-to-react@1.4.1 plus the fork's commits); from `qe-v2` on, tags are
+# cut on `main` (README.md, "Cutting a qe-vN release").
 
-qe_version: qe-v1
-upstream_base: myst-to-react@1.4.1
-upstream_commit: 1c50887c
-
-release_branch:
-  name: release/v1.4
-  base: 1c3581db   # upstream's myst-to-react@1.4.1 release commit
+qe_version: qe-v2
+upstream_base: myst-to-react@2.1.1
+upstream_commit: ee6252a8
 
 merged_features:
   - id: 1
@@ -40,3 +35,9 @@ merged_features:
     local_pr: 1
     merge_sha: b13c14b5
     tag: qe-v1
+  - id: 2
+    name: breadcrumb-truncate
+    description: Long breadcrumb titles truncate on narrow screens instead of running under the subject label beside the trail; the list item and the link or span around each title take min-w-0 (QuantEcon/myst-theme#8)
+    local_pr: 10
+    merge_sha: cba83500
+    tag: qe-v2
