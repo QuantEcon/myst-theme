@@ -1,5 +1,24 @@
 # @myst-theme/search-minisearch
 
+## 2.1.1
+
+### Patch Changes
+
+- @myst-theme/search@2.1.1
+
+## 2.1.0
+
+### Patch Changes
+
+- Updated dependencies [c3e99b4]
+  - @myst-theme/search@2.1.0
+
+## 2.0.0
+
+### Patch Changes
+
+- @myst-theme/search@2.0.0
+
 ## 1.4.1
 
 ### Patch Changes

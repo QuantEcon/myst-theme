@@ -1,5 +1,15 @@
 # @myst-theme/styles
 
+## 2.1.1
+
+## 2.1.0
+
+## 2.0.0
+
+### Patch Changes
+
+- 93f6065: Make links in the navbar look like UI not text links
+
 ## 1.4.1
 
 ## 1.4.0

@@ -1,5 +1,5 @@
 {
-  "$schema": "https://unpkg.com/@changesets/config@2.0.1/schema.json",
+  "$schema": "https://unpkg.com/@changesets/config@3.0.3/schema.json",
   "changelog": "@changesets/cli/changelog",
   "commit": false,
   "fixed": [
@@ -20,11 +20,15 @@
       "@myst-theme/article",
       "myst-to-react",
       "myst-demo"
-    ]
+    ],
+    ["@myst-theme/federation", "@myst-theme/federation-node", "@myst-theme/federation-browser"]
   ],
   "linked": [],
   "access": "public",
   "baseBranch": "main",
   "updateInternalDependencies": "patch",
-  "ignore": []
+  "privatePackages": {
+     "version": true
+  }
+
 }

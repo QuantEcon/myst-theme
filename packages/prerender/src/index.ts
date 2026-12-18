@@ -55,6 +55,7 @@ import { createHash } from 'node:crypto';
 import * as fsp from 'node:fs/promises';
 import * as path from 'node:path';
 import { createRequestHandler, type ServerBuild } from 'react-router';
+import pMap from 'p-map';
 
 import type { SiteManifest } from 'myst-config';
 import { normalizeBaseURL, parseRedirect } from '@myst-theme/common';
@@ -155,7 +156,9 @@ async function getCDNItems(cdnUrl: string): Promise<RenderablePath[]> {
     // We need to get the index from a slug page to make remix happy
     // If this gets from the index, then the site will trigger the wrong render path
     // And then hydration does not match
-    const pages = localProj.pages.filter((page): page is Page & { slug: string } => !!page.slug);
+    const pages = [...localProj.pages, ...(localProj.hiddenPages ?? [])].filter(
+      (page): page is Page & { slug: string } => !!page.slug,
+    );
     return [
       { path: '/', type: 'html' } satisfies RenderablePath,
       ...pages.map((page) => {
@@ -331,12 +334,16 @@ async function renderRenderablePath(
   }
 }
 
+export type Options = {
+  concurrency?: number;
+};
+
 /*
  * Pre-render a MyST site post-compile into an HTML project
  *
  * Requires a running MyST content server
  */
-export async function prerender(build: ServerBuild, outPath: string) {
+export async function prerender(build: ServerBuild, outPath: string, options?: Options) {
   // In future, if we pre-render `.data` routes, we'll want to set
   // this so that we can pass the data into the headers of secondary
   // requests
@@ -366,7 +373,7 @@ export async function prerender(build: ServerBuild, outPath: string) {
     'production',
   );
 
-  await Promise.all(
-    renderItems.map((item) => renderRenderablePath(handler, item, outPath, baseUrl)),
-  );
+  await pMap(renderItems, (item) => renderRenderablePath(handler, item, outPath, baseUrl), {
+    concurrency: options?.concurrency ?? 4,
+  });
 }
