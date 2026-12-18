@@ -1,5 +1,15 @@
 # @myst-theme/icons
 
+## 2.1.1
+
+## 2.1.0
+
+## 2.0.0
+
+### Minor Changes
+
+- ced8bde: Drop support for React 16/17 & upgrade to React Router 8
+
 ## 1.4.1
 
 ## 1.4.0

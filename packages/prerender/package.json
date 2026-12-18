@@ -1,11 +1,11 @@
 {
   "name": "@myst-theme/prerender",
-  "version": "0.0.1",
+  "version": "0.3.0",
   "type": "module",
-  "main": "./src/index.ts",
+  "exports": "./dist/index.js",
   "types": "./src/index.ts",
   "files": [
-    "src"
+    "dist"
   ],
   "license": "MIT",
   "repository": {
@@ -17,17 +17,18 @@
     "clean": "rm -rf dist",
     "compile": "tsc --noEmit",
     "lint": "eslint src/**/*.ts*",
-    "lint:format": "prettier --check \"src/**/*.{ts,tsx,md}\"",
+
     "dev": "npm-run-all --parallel \"build:* -- --watch\"",
     "build:esm": "tsc",
     "build": "npm-run-all -l clean -p build:esm"
   },
   "dependencies": {
-    "@myst-theme/common": "^1.4.1"
+    "@myst-theme/common": "^2.1.1",
+    "p-map": "^7.1.1"
   },
   "devDependencies": {
     "@types/node": "^26.6.2",
-    "myst-config": "^1.7.9"
+    "myst-config": "^1.11.0"
   },
   "peerDependencies": {
     "react-router": "^8.0.0"

@@ -1,5 +1,62 @@
 # @myst-theme/site
 
+## 2.1.1
+
+### Patch Changes
+
+- @myst-theme/providers@2.1.1
+- @myst-theme/frontmatter@2.1.1
+- @myst-theme/diagrams@2.1.1
+- @myst-theme/common@2.1.1
+- @myst-theme/search@2.1.1
+- myst-to-react@2.1.1
+- myst-demo@2.1.1
+
+## 2.1.0
+
+### Minor Changes
+
+- c3e99b4: Bump minimim versions
+
+### Patch Changes
+
+- f3f6317: Fix link logic that added the site's base URL twice (e.g., `/blog/blog/`).
+- Updated dependencies [c3e99b4]
+  - myst-to-react@2.1.0
+  - @myst-theme/frontmatter@2.1.0
+  - myst-demo@2.1.0
+  - @myst-theme/providers@2.1.0
+  - @myst-theme/common@2.1.0
+  - @myst-theme/search@2.1.0
+  - @myst-theme/diagrams@2.1.0
+
+## 2.0.0
+
+### Major Changes
+
+- ced8bde: Drop support for React 16/17 & upgrade to React Router 8
+
+### Minor Changes
+
+- 54f4d2c: Add a breadcrumb trail above the page title in the book theme.
+  It lists the page's ancestors from the table of contents.
+  Fix a small vertical misalignment between the left sidebar, page content, and right outline.
+
+### Patch Changes
+
+- 93f6065: Make links in the navbar look like UI not text links
+- 1c50887: Make sidebar overlay show even without toc
+- Updated dependencies [54f4d2c]
+- Updated dependencies [ced8bde]
+- Updated dependencies [80688e2]
+  - @myst-theme/common@2.0.0
+  - @myst-theme/frontmatter@2.0.0
+  - myst-to-react@2.0.0
+  - myst-demo@2.0.0
+  - @myst-theme/providers@2.0.0
+  - @myst-theme/diagrams@2.0.0
+  - @myst-theme/search@2.0.0
+
 ## 1.4.1
 
 ### Patch Changes

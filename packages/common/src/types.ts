@@ -26,6 +26,43 @@ export type Heading = {
   open_in_same_tab?: boolean;
 };
 
+/**
+ * Parsed config extension type
+ *
+ * Derived from parsing `<name> @ <entry>`.
+ **/
+export type ThemeExtensionConfig = {
+  name: string;
+  entry: string;
+};
+
+/**
+ * Resolveable remote expanded from ThemeExtensionConfig.
+ *
+ * May be passed to browser / Node federated remote loaders.
+ * The cdnEntry is used by the server when the remote is defined
+ * relative to the current site. By resolving from the CDN, we
+ * can avoid needing to proxy the public path during SSR
+ */
+export type ThemeRemote = {
+  name: string;
+  entry: string;
+  // Fetchable by SSR host
+  cdnEntry: string;
+  type: 'module';
+};
+
+/**
+ * High-level extension information required by MyST Theme
+ * to load an extension and its styles.
+ *
+ * Produced by site loaders for page routes
+ */
+export type ThemeExtensionsMetadata = {
+  remotes: ThemeRemote[];
+  remoteStyles: string[];
+};
+
 export type SiteLoader = {
   theme?: Theme;
   config?: SiteManifest;
@@ -33,6 +70,7 @@ export type SiteLoader = {
   CONTENT_CDN_PORT?: string | number;
   STATIC_BUILD?: boolean;
   BASE_URL?: string;
+  extensions?: ThemeExtensionsMetadata;
 };
 
 export type NavigationLink = {
@@ -47,6 +85,11 @@ export type FooterLinks = {
     prev?: NavigationLink;
     next?: NavigationLink;
   };
+};
+
+export type BreadcrumbItem = {
+  title: string;
+  path?: string;
 };
 
 export type PageFrontmatterWithDownloads = Omit<
@@ -89,6 +132,8 @@ export type CommonTemplateOptions = {
   hide_footer_links?: boolean;
   hide_toc?: boolean;
   hide_outline?: boolean;
+  hide_breadcrumbs?: boolean;
   outline_maxdepth?: number;
   redirects?: string[];
+  extensions?: string[];
 };

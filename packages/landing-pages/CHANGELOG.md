@@ -1,5 +1,36 @@
 # @myst-theme/landing-pages
 
+## 2.1.1
+
+### Patch Changes
+
+- @myst-theme/providers@2.1.1
+- myst-to-react@2.1.1
+
+## 2.1.0
+
+### Minor Changes
+
+- c3e99b4: Bump minimim versions
+
+### Patch Changes
+
+- Updated dependencies [c3e99b4]
+  - myst-to-react@2.1.0
+  - @myst-theme/providers@2.1.0
+
+## 2.0.0
+
+### Minor Changes
+
+- ced8bde: Drop support for React 16/17 & upgrade to React Router 8
+
+### Patch Changes
+
+- Updated dependencies [ced8bde]
+  - myst-to-react@2.0.0
+  - @myst-theme/providers@2.0.0
+
 ## 1.4.1
 
 ### Patch Changes

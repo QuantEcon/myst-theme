@@ -3,7 +3,14 @@ import { walkOutputs } from 'nbtx';
 import type { SiteManifest } from 'myst-config';
 import { selectAll } from 'unist-util-select';
 import type { Image as ImageSpec, Link as LinkSpec } from 'myst-spec';
-import type { FooterLinks, Heading, NavigationLink, PageLoader } from './types.js';
+import type {
+  BreadcrumbItem,
+  FooterLinks,
+  Heading,
+  NavigationLink,
+  PageLoader,
+  ThemeExtensionConfig,
+} from './types.js';
 import type { GenericParent } from 'myst-common';
 import { slugToUrl } from 'myst-common';
 
@@ -25,6 +32,13 @@ export function getProject(
   return project;
 }
 
+/**
+ * Return a flat list of a project's TOC entries, in TOC order.
+ * The first item is always the project index, with `level: 'index'`, followed by `project.pages`.
+ * An entry's parent is the closest earlier entry with a lower `level`.
+ * Entries without a `slug` are TOC titles with no page attached, e.g. a "Part" heading.
+ * Returns `undefined` if the site has no project.
+ */
 export function getProjectHeadings(
   config: SiteManifest,
   projectSlug?: string,
@@ -94,7 +108,38 @@ export function getFooterLinks(
   return footer;
 }
 
-type UpdateUrl = (url: string) => string;
+/**
+ * Build the breadcrumb trail for a page from the site manifest.
+ * The trail starts with the project index and ends with the current page (current page has no `path` so it isn't linked).
+ * Ancestors that are TOC titles with no page (e.g. a "Part" heading), also have no `path`, so they show as plain text.
+ */
+export function getBreadcrumbs(
+  config?: SiteManifest,
+  projectSlug?: string,
+  slug?: string,
+): BreadcrumbItem[] {
+  if (!slug || !config) return [];
+  const headings = getProjectHeadings(config, projectSlug) ?? [];
+  const found = headings.findIndex((h) => h.slug === slug);
+  if (found <= 0) return []; // unknown slug, or the project index itself
+  const titleOf = (h: Heading) => h.short_title || h.title;
+  const asItem = (h: Heading): BreadcrumbItem => ({ title: titleOf(h), path: h.path });
+  // Walk back through the TOC. Each time the level drops (e.g., from 2 to 1), the entry is the next ancestor up.
+  const trail: BreadcrumbItem[] = [];
+  let level = headings[found].level as number;
+  for (let i = found - 1; i > 0; i--) {
+    const h = headings[i];
+    if ((h.level as number) < level) {
+      level = h.level as number;
+      trail.unshift(asItem(h));
+    }
+  }
+  trail.unshift(asItem(headings[0])); // headings[0] is always the project index
+  trail.push({ title: titleOf(headings[found]) });
+  return trail;
+}
+
+export type UpdateUrl = (url: string, props?: { includeBaseUrl?: boolean }) => string;
 
 function updateMdastStaticLinksInplace(mdast: GenericParent, updateUrl: UpdateUrl) {
   // Fix all of the images to point to the CDN
@@ -136,7 +181,7 @@ export function updateSiteManifestStaticLinksInplace(
 ): SiteManifest {
   data.actions?.forEach((action) => {
     if (!action.static) return;
-    action.url = updateUrl(action.url);
+    action.url = updateUrl(action.url, { includeBaseUrl: false });
   });
   // TODO: this needs to be based on the template.yml in the future
   // We have moved logo/logo_dark to options in v1.1.28
@@ -277,6 +322,8 @@ export type Redirect = {
 
 /**
  * Parse a redirect string of the form /foo -> /bar into a `/foo` `/bar` pair
+ *
+ * @param redirect redirect specificastion
  */
 export function parseRedirect(redirect: string): Redirect | undefined {
   const [_, src, dst] = redirect.match(/^(\/\S+)\s*->\s*(\/\S+)$/) ?? [];
@@ -284,4 +331,22 @@ export function parseRedirect(redirect: string): Redirect | undefined {
     return undefined;
   }
   return { src, dst };
+}
+
+/**
+ * Parse an extension specification of the form "name@entry"
+ * into a `{ name, entry }` pair.
+ *
+ * @param spec specification string
+ */
+export function parseExtensionSpec(spec: string): ThemeExtensionConfig | undefined {
+  // Require <name> <optional-whitespace> @ <optional-whitespace> <name>
+  // https://regexper.com/#%28%5B%5E%40%5Cs%5D%2B%29%5Cs*%40%5Cs*%28%5B%5E%40%5Cs%5D%2B%29
+  const match = spec.match(/([^@\s]+)\s*@\s*([^@\s]+)/);
+  if (!match) {
+    return undefined;
+  }
+  const [_, name, entry] = match;
+
+  return { name, entry };
 }

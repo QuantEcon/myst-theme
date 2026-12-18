@@ -1,5 +1,73 @@
 # @myst-theme/article
 
+## 2.1.1
+
+### Patch Changes
+
+- 10ff3a2: Add pre-render concurrency control
+- Updated dependencies [10ff3a2]
+  - @myst-theme/prerender@0.3.0
+  - @myst-theme/providers@2.1.1
+  - @myst-theme/frontmatter@2.1.1
+  - @myst-theme/jupyter@2.1.1
+  - @myst-theme/site@2.1.1
+  - @myst-theme/styles@2.1.1
+  - @myst-theme/common@2.1.1
+  - @myst-theme/icons@2.1.1
+  - @myst-theme/anywidget@2.1.1
+  - myst-to-react@2.1.1
+
+## 2.1.0
+
+### Minor Changes
+
+- c3e99b4: Bump minimim versions
+
+### Patch Changes
+
+- f3f6317: Fix link logic that added the site's base URL twice (e.g., `/blog/blog/`).
+- Updated dependencies [f3f6317]
+- Updated dependencies [e38a25a]
+- Updated dependencies [c3e99b4]
+  - @myst-theme/site@2.1.0
+  - @myst-theme/prerender@0.2.0
+  - myst-to-react@2.1.0
+  - @myst-theme/frontmatter@2.1.0
+  - @myst-theme/anywidget@2.1.0
+  - @myst-theme/providers@2.1.0
+  - @myst-theme/jupyter@2.1.0
+  - @myst-theme/common@2.1.0
+  - @myst-theme/styles@2.1.0
+  - @myst-theme/icons@2.1.0
+
+## 2.0.0
+
+### Major Changes
+
+- ced8bde: Drop support for React 16/17 & upgrade to React Router 8
+
+### Patch Changes
+
+- 5fcfdbd: Fix base url handling of server (not HTML renderer)
+- 23817b1: Add fatal error when using theme to build under old mystmd
+- 8cfa737: Remove public serving
+- Updated dependencies [54f4d2c]
+- Updated dependencies [ced8bde]
+- Updated dependencies [93f6065]
+- Updated dependencies [80688e2]
+- Updated dependencies [ea3ed7d]
+- Updated dependencies [1c50887]
+  - @myst-theme/common@2.0.0
+  - @myst-theme/frontmatter@2.0.0
+  - @myst-theme/site@2.0.0
+  - myst-to-react@2.0.0
+  - @myst-theme/anywidget@2.0.0
+  - @myst-theme/prerender@0.1.0
+  - @myst-theme/providers@2.0.0
+  - @myst-theme/jupyter@2.0.0
+  - @myst-theme/icons@2.0.0
+  - @myst-theme/styles@2.0.0
+
 ## 1.4.1
 
 ### Patch Changes
